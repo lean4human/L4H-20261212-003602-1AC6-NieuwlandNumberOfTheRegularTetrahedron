@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A regular tetrahedron has positive edge length. Collapsed tetrahedra fall outside the source definition and the coordinate hull has positive volume.",
+      "clause": "regular-tetrahedron",
+      "conclusion": "A common change of size cancels from containment. Changes of orthogonal frame are absorbed by the projection matrices, and changes of origin by the planar translation.",
+      "definitions": "The first set is the real convex hull of four points with the displayed coordinates. All six squared edge lengths are eight, and the four points are affinely independent.",
+      "dependencies": "The hull uses real convex combinations. A linear projection carries a hull to the hull of its projected vertices, and the finite hulls are closed.",
+      "hypotheses": "The points have centroid at the origin and form a solid tetrahedron in real three-dimensional space. General regular tetrahedra give the same normalized problem.",
+      "nonvacuity": "The coordinate hull contains the origin in its interior and its first two coordinate projection is the full square with corners of coordinates plus or minus one.",
+      "quantifiers": "The manuscript takes an arbitrary regular tetrahedron. A fixed representative suffices because any two nondegenerate regular tetrahedra are similar.",
+      "scope_and_credit": "Gosain and Grimmer ask for the exact constant of the tetrahedron. The manuscript supplies the regular representative as a coordinate choice.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is excluded in the strict formulation. Adding zero in the earlier optimization leaves the supremum unchanged because positive scales already qualify.",
+      "clause": "positive-scales",
+      "conclusion": "The supremum is over the full feasible set of passage sizes. Establishing an upper bound requires bounding every element of that set.",
+      "definitions": "The admissible scales form a subset of the real line. Scaling means real scalar multiplication of the entire solid before the inner projection.",
+      "dependencies": "Steininger and Yurkevich give the positive-scale supremum on page one. Gosain and Grimmer define their optimization over nonnegative factors in Section Two.",
+      "hypotheses": "The inner solid is scaled by the given positive factor, and the outer solid is taken at unit scale. The proof obligation includes all such positive factors.",
+      "nonvacuity": "Both projections can select the first two coordinates. At any positive factor below one the scaled square sits in the open unit-scale square without a translation.",
+      "quantifiers": "The set ranges over every positive real factor. For each factor the projection and translation witnesses are chosen existentially.",
+      "scope_and_credit": "This clause transports the scale convention between the same exact-value conjecture and its later restatement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity Gram matrices ensure rank two. The range includes special viewing directions with coincident projected vertices and also views with four hull vertices.",
+      "clause": "independent-projections",
+      "conclusion": "The maps range over all orthogonal shadows with planar coordinates. The relative planar rotation in the original parametrization is absorbed into the choice of frame.",
+      "definitions": "Multiplication by the transpose gives the matrix of row inner products. The matrix unit is the two-dimensional identity, so each pair of rows is orthonormal.",
+      "dependencies": "The real matrix multiplication, transpose, and identity implement the row conditions given on page two of Steininger and Yurkevich.",
+      "hypotheses": "Both maps have two rows and three columns over the reals. Each maps to coordinates in an orthonormal frame on its own projection plane.",
+      "nonvacuity": "The map that keeps the first two coordinates has an identity row Gram matrix and supplies legal witnesses for both choices.",
+      "quantifiers": "For each feasible scale the inner and outer maps are separately existentially quantified. The two matrices may coincide or differ.",
+      "scope_and_credit": "This is the coordinate form of the original passage quantifiers. The triangular-shadow discussion on page seven addresses one possible outer shape.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero vector is admissible, and all nonzero vectors are admitted. The tetrahedron lacks point symmetry, so the full translation range matters.",
+      "clause": "translation",
+      "conclusion": "The resulting inner set is exactly the image of the scaled shadow under that translation, with the outer shadow held fixed.",
+      "definitions": "Addition by a fixed planar vector defines every translation of the Euclidean plane. Left vector addition gives the same map as right vector addition.",
+      "dependencies": "The maps land in the usual real Euclidean plane represented by the two-coordinate Euclidean space. Its addition is the plane translation operation.",
+      "hypotheses": "The translation is applied to the scaled inner shadow. For any positive factor, scaling a translation vector or rescaling it back gives equivalent witnesses.",
+      "nonvacuity": "At positive scales less than one the coordinate square example works with the zero vector, which is a legal witness.",
+      "quantifiers": "A translation may be chosen for each scale and each pair of projection witnesses. The existential vector ranges over the whole plane.",
+      "scope_and_credit": "Gosain and Grimmer include translation in the passage parameters. The second item on page seven of the later paper explicitly retains it for the tetrahedron.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A touching closed fit can be contracted toward an interior point of the outer hull. Each contraction uses a smaller positive scale and an adjusted translation.",
+      "clause": "scaled-shadow-containment",
+      "conclusion": "The subsequent containment places the translated inner shadow in the interior of the outer shadow, in the orientation specified by the manuscript formula.",
+      "definitions": "The shadow is the image of the solid under scalar multiplication and the matrix map, with the output viewed as a point in the Euclidean plane.",
+      "dependencies": "Gosain and Grimmer use closed containment for the scale optimization. Strict containment implies closed containment, and the contraction lets strict scales approach every positive closed scale.",
+      "hypotheses": "The underlying solid is the fixed convex hull. Linearity makes its scaled shadow the closed convex hull of the scaled projected vertices.",
+      "nonvacuity": "Every outer shadow has interior because the tetrahedron is full dimensional and its row-orthonormal projection has rank two. The contraction therefore applies to every such shadow.",
+      "quantifiers": "For one set of passage witnesses the containment covers all points of the inner shadow, including its boundary. The witness projection on the outside acts at unit scale.",
+      "scope_and_credit": "The supremum therefore agrees with the one in the original optimization. The later paper states the same strict passage convention used in the frozen target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Any inner point on the outer boundary fails admissibility for those witnesses. The value in the final equality can still be approached through strictly smaller admissible scales.",
+      "clause": "open-interior",
+      "conclusion": "The set inclusion is precisely the strict passage condition on page one of Steininger and Yurkevich. The subset symbol allows ordinary set inclusion into the open interior.",
+      "definitions": "Interior here is taken in the ordinary topology of the two-dimensional Euclidean space. Both sets are images of the solid convex hull.",
+      "dependencies": "The target uses the topological interior of the outer image in Euclidean space. The earlier closed-limiting convention yields the same supremum by convex contraction.",
+      "hypotheses": "The inclusion is directed from the translated inner shadow to the unscaled outer interior. Both shadows include their own hull boundaries before taking the outer interior.",
+      "nonvacuity": "A positive uniform contraction of the coordinate square toward its center lies in the open outer square whenever the factor is less than one.",
+      "quantifiers": "Every point of the translated scaled inner hull must belong to the planar interior of the outer hull for the chosen witnesses.",
+      "scope_and_credit": "The strict formulation accompanies the explicit attribution of Equation Two to Gosain and Grimmer in the later paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The least upper bound can lie at a boundary-touching fit. An attaining witness at the supremum is unnecessary for the strict passage formulation.",
+      "clause": "exact-supremum",
+      "conclusion": "Equality requires the proposed constant to be an upper bound and to be approached by feasible scales. Gosain and Grimmer establish the lower-bound direction in Theorem Three point One.",
+      "definitions": "The numerator is the real square root of six and the denominator is one plus the real square root of two. The denominator is positive.",
+      "dependencies": "Real supremum is meaningful here because the set is nonempty and bounded above. The map with orthonormal rows projects a spatial ball to a planar disk of the same radius.",
+      "hypotheses": "The comparison uses the complete real admissible set and the frozen tetrahedron. All projection, translation and containment conditions enter through that set.",
+      "nonvacuity": "Feasible positive scales exist by the coordinate projection. The solid contains a centered ball of radius the reciprocal of the square root of three and lies in a ball of radius the square root of three. Comparing projected disk diameters bounds the scales by three.",
+      "quantifiers": "The supremum aggregates every feasible positive scale across all passage witnesses. The conjecture asserts equality to one fixed real value.",
+      "scope_and_credit": "The full equality is Gosain and Grimmer’s Conjecture Three point One. Steininger and Yurkevich restate it as Equation Two and report ongoing work.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0a4f095e755cd9ab662118d77401ac6c9e0274ecff8df68787e3d117c2293ec0",
+  "repository": "lean4human/L4H-20261212-003602-1AC6-NieuwlandNumberOfTheRegularTetrahedron",
+  "reviewer_operation": "site-review-N4HNOnyBURo8t-Erh-0NiIQuG0dSxnQcHswGXQaBqGI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Conjecture Three point One of the first Gosain and Grimmer preprint asserts the exact constant for the regular tetrahedron. Section Two defines the scale optimization with two projection directions, relative planar rotation and translation. The later Equation Two attributes the very same value and uses the strict-interior supremum defined in Section One. Convex contraction and positive rescaling of translation witnesses give the same supremum as the earlier closed fit. The frozen coordinate hull, independent orthonormal projection frames, arbitrary translation, strict containment and exact real supremum preserve the entire conjecture. Theorem Three point One establishes its lower bound.",
+  "source_digest": "a401ee9e523eb6fbf83c2f39f6c88f983b3259d00ff5a143ab0841b8eed3761f",
+  "target_id": "proposition"
+}
