@@ -24,6 +24,30 @@
           "value": "确定一个正四面体沿直线穿过另一个正四面体时所容许的缩放因子的上确界。"
         }
       },
+      "review": {
+        "boundary_cases": "Touching the outer boundary fails strict admissibility at that scale. Any positive closed fit yields strictly feasible smaller scales approaching it, so their suprema agree.",
+        "correspondence": {
+          "conclusion": "The supremum of all admissible scales equals the square root of six divided by one plus the square root of two.",
+          "correspondence": "Similarity reduces the geometry to the frozen coordinate hull. Closed fits from the original optimization can be contracted toward an interior point to give strictly feasible scales tending to their original scale.",
+          "definitions": "Use the real convex hull of four equidistant vertices, take orthogonal shadows in the plane and test containment in the open interior of the outer shadow.",
+          "hypotheses": "A scale is a positive real number. Its witnesses are two independently selected real matrices with orthonormal rows and one arbitrary translation vector in the plane.",
+          "reviewer": "site-review-N4HNOnyBURo8t-Erh-0NiIQuG0dSxnQcHswGXQaBqGI",
+          "scope": "The exact value is a standalone conjecture. Equation Two of the later paper restates it. Equation Eight, about equality of the numbers of three solids, concerns a distinct question.",
+          "source_statement": "Gosain and Grimmer ask for the exact Nieuwland constant of the regular tetrahedron in Conjecture Three point One, immediately after proving the proposed lower bound."
+        },
+        "dependencies": "The correspondence uses similarity invariance, linearity of orthogonal projections, convex hulls and contraction into a convex interior. The cited theorem supplies the lower bound and the complete equality still requires the universal upper bound.",
+        "domains": "The solid lives in real three-dimensional space. Its two projected images and the translation lie in the real Euclidean plane. The supremum is real.",
+        "evidence": {
+          "audit_sha256": "19240ef2b860508c6b48004ff7af19f75fa09d6c650e02bf02f466fb9dbb1ae6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0a4f095e755cd9ab662118d77401ac6c9e0274ecff8df68787e3d117c2293ec0"
+        },
+        "nonvacuity": "The common first-two-coordinate projection gives feasible factors between zero and one. Contained and containing balls around the centroid give a uniform finite diameter bound on all feasible factors.",
+        "preparer": "site-publication-714cbb7fc5e140b04b5e7e04f55d5605301a150b",
+        "reviewer": "site-review-N4HNOnyBURo8t-Erh-0NiIQuG0dSxnQcHswGXQaBqGI",
+        "source_sha256": "a401ee9e523eb6fbf83c2f39f6c88f983b3259d00ff5a143ab0841b8eed3761f",
+        "target_digest": "465c7511b674a451b409029d502cc55f70eddb03005b129efcfdcc0ccca81cd8"
+      },
       "source": {
         "authors": [
           "Raj Gosain",
@@ -35,7 +59,7 @@
         "revision": "714cbb7fc5e140b04b5e7e04f55d5605301a150b",
         "sha256": "a401ee9e523eb6fbf83c2f39f6c88f983b3259d00ff5a143ab0841b8eed3761f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "465c7511b674a451b409029d502cc55f70eddb03005b129efcfdcc0ccca81cd8"
     }
   }

@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $P$ be a regular tetrahedron in $\\mathbb R^3$",
+      "id": "regular-tetrahedron",
+      "lean_fragment": "let tetrahedron : Set (Fin 3 → ℝ) :=\n    convexHull ℝ {![1, 1, 1], ![1, -1, -1], ![-1, 1, -1], ![-1, -1, 1]}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and let $\\nu(P)$ be the supremum of all real scales $\\mu>0$ for which there are orthogonal projections",
+      "id": "positive-scales",
+      "lean_fragment": "let admissibleScales : Set ℝ :=\n    {factor : ℝ | 0 < factor ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each projection ranges independently over all real two by three matrices $M$ with $MM^{\\mathsf T}=I_2$.",
+      "id": "independent-projections",
+      "lean_fragment": "∃ inner outer : Matrix (Fin 2) (Fin 3) ℝ,\n        inner * inner.transpose = 1 ∧ outer * outer.transpose = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The translation is arbitrary, and $\\operatorname{int}$ is the open interior in the plane.",
+      "id": "translation",
+      "lean_fragment": "∃ translation : EuclideanSpace ℝ (Fin 2),\n          (fun point => translation + point) '' (shadow inner factor)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\tau\\bigl(\\pi_1(\\mu P)\\bigr)\\subseteq\\operatorname{int}\\bigl(\\pi_2(P)\\bigr).",
+      "id": "scaled-shadow-containment",
+      "lean_fragment": "(fun point : Fin 3 → ℝ =>\n      WithLp.toLp 2 (Matrix.mulVec projection (factor • point))) '' tetrahedron",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\tau\\bigl(\\pi_1(\\mu P)\\bigr)\\subseteq\\operatorname{int}\\bigl(\\pi_2(P)\\bigr).",
+      "id": "open-interior",
+      "lean_fragment": "(fun point => translation + point) '' (shadow inner factor) ⊆\n            interior (shadow outer 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $\\nu(P)$ equal to $\\dfrac{\\sqrt{6}}{1+\\sqrt{2}}$?",
+      "id": "exact-supremum",
+      "lean_fragment": "sSup admissibleScales = Real.sqrt 6 / (1 + Real.sqrt 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-714cbb7fc5e140b04b5e7e04f55d5605301a150b",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses the sharp passage scale as a supremum over positive scalings, independent orthogonal projections and arbitrary planar translations.",
+      "credit": "Raj Gosain and Benjamin Grimmer proved the lower bound and proposed the exact value in their first arXiv version. Jakob Steininger and Sergey Yurkevich attribute the conjecture to them and report ongoing work on the matching upper bound.",
+      "motivation": "The Nieuwland number measures how large a similar regular tetrahedron can be while still passing through a second regular tetrahedron along a straight line. The conjecture seeks the exact limiting factor.",
+      "statement": "Let $P$ be a regular tetrahedron in $\\mathbb R^3$, and let $\\nu(P)$ be the supremum of all real scales $\\mu>0$ for which there are orthogonal projections $\\pi_1,\\pi_2\\colon\\mathbb R^3\\to\\mathbb R^2$ and a translation $\\tau\\colon\\mathbb R^2\\to\\mathbb R^2$ satisfying\n$$\n\\tau\\bigl(\\pi_1(\\mu P)\\bigr)\\subseteq\\operatorname{int}\\bigl(\\pi_2(P)\\bigr).\n$$\nIs $\\nu(P)$ equal to $\\dfrac{\\sqrt{6}}{1+\\sqrt{2}}$?",
+      "title": "The Nieuwland number of the regular tetrahedron"
+    },
+    "zh": {
+      "contribution": "冻结命题遍历全部正实数缩放、相互独立的内外正交投影和任意平面平移，以严格内含的可行缩放上确界表达精确值。",
+      "credit": "Raj Gosain 和 Benjamin Grimmer 在第一版预印本中证明下界并提出精确值猜想。Jakob Steininger 和 Sergey Yurkevich 在其第一版预印本中归引原作者，并报告仍在研究该猜想。",
+      "motivation": "Nieuwland 数衡量一个正四面体沿直线穿过另一个正四面体时所容许的最大极限缩放。原猜想要求确定这个上确界。",
+      "statement": "设 $P$ 是 $\\mathbb R^3$ 中的正四面体。对所有满足下述条件的正实数缩放因子 $\\mu$ 取上确界，所得数记为 $\\nu(P)$。条件是存在正交投影 $\\pi_1,\\pi_2\\colon\\mathbb R^3\\to\\mathbb R^2$ 和平面平移 $\\tau\\colon\\mathbb R^2\\to\\mathbb R^2$，使得\n$$\n\\tau\\bigl(\\pi_1(\\mu P)\\bigr)\\subseteq\\operatorname{int}\\bigl(\\pi_2(P)\\bigr).\n$$\n$\\nu(P)$ 是否等于 $\\dfrac{\\sqrt{6}}{1+\\sqrt{2}}$？",
+      "title": "正四面体的 Nieuwland 数"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-003602-1AC6-NieuwlandNumberOfTheRegularTetrahedron",
+  "review_scope": {
+    "boundary_cases": "Touching the outer boundary fails strict admissibility at that scale. Any positive closed fit yields strictly feasible smaller scales approaching it, so their suprema agree.",
+    "correspondence": {
+      "conclusion": "The supremum of all admissible scales equals the square root of six divided by one plus the square root of two.",
+      "correspondence": "Similarity reduces the geometry to the frozen coordinate hull. Closed fits from the original optimization can be contracted toward an interior point to give strictly feasible scales tending to their original scale.",
+      "definitions": "Use the real convex hull of four equidistant vertices, take orthogonal shadows in the plane and test containment in the open interior of the outer shadow.",
+      "hypotheses": "A scale is a positive real number. Its witnesses are two independently selected real matrices with orthonormal rows and one arbitrary translation vector in the plane.",
+      "reviewer": "site-review-N4HNOnyBURo8t-Erh-0NiIQuG0dSxnQcHswGXQaBqGI",
+      "scope": "The exact value is a standalone conjecture. Equation Two of the later paper restates it. Equation Eight, about equality of the numbers of three solids, concerns a distinct question.",
+      "source_statement": "Gosain and Grimmer ask for the exact Nieuwland constant of the regular tetrahedron in Conjecture Three point One, immediately after proving the proposed lower bound."
+    },
+    "dependencies": "The correspondence uses similarity invariance, linearity of orthogonal projections, convex hulls and contraction into a convex interior. The cited theorem supplies the lower bound and the complete equality still requires the universal upper bound.",
+    "domains": "The solid lives in real three-dimensional space. Its two projected images and the translation lie in the real Euclidean plane. The supremum is real.",
+    "nonvacuity": "The common first-two-coordinate projection gives feasible factors between zero and one. Contained and containing balls around the centroid give a uniform finite diameter bound on all feasible factors.",
+    "preparer": "site-publication-714cbb7fc5e140b04b5e7e04f55d5605301a150b",
+    "reviewer": "site-review-N4HNOnyBURo8t-Erh-0NiIQuG0dSxnQcHswGXQaBqGI",
+    "source_sha256": "a401ee9e523eb6fbf83c2f39f6c88f983b3259d00ff5a143ab0841b8eed3761f",
+    "target_digest": "465c7511b674a451b409029d502cc55f70eddb03005b129efcfdcc0ccca81cd8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Raj Gosain",
+      "Benjamin Grimmer"
+    ],
+    "locator": "Gosain and Grimmer, first arXiv version, Section Three, subsection One, the paragraph immediately after the proof of Theorem Three dot One and the ensuing Conjecture Three dot One.",
+    "path": "README.md",
+    "prior_credit": "Raj Gosain and Benjamin Grimmer proved the lower bound in Theorem Three dot One and conjectured the exact value in the same subsection. Jakob Steininger and Sergey Yurkevich attribute Equation Two to them on page one of their first arXiv version and report ongoing work on the conjecture on page seven.",
+    "revision": "714cbb7fc5e140b04b5e7e04f55d5605301a150b",
+    "sha256": "a401ee9e523eb6fbf83c2f39f6c88f983b3259d00ff5a143ab0841b8eed3761f"
+  },
+  "source_digest": "a401ee9e523eb6fbf83c2f39f6c88f983b3259d00ff5a143ab0841b8eed3761f",
+  "sources": {
+    "README.md": {
+      "sha256": "a401ee9e523eb6fbf83c2f39f6c88f983b3259d00ff5a143ab0841b8eed3761f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let tetrahedron : Set (Fin 3 → ℝ) :=\n    convexHull ℝ {![1, 1, 1], ![1, -1, -1], ![-1, 1, -1], ![-1, -1, 1]}\n  let shadow (projection : Matrix (Fin 2) (Fin 3) ℝ) (factor : ℝ) :\n      Set (EuclideanSpace ℝ (Fin 2)) :=\n    (fun point : Fin 3 → ℝ =>\n      WithLp.toLp 2 (Matrix.mulVec projection (factor • point))) '' tetrahedron\n  let admissibleScales : Set ℝ :=\n    {factor : ℝ | 0 < factor ∧\n      ∃ inner outer : Matrix (Fin 2) (Fin 3) ℝ,\n        inner * inner.transpose = 1 ∧ outer * outer.transpose = 1 ∧\n        ∃ translation : EuclideanSpace ℝ (Fin 2),\n          (fun point => translation + point) '' (shadow inner factor) ⊆\n            interior (shadow outer 1)}\n  sSup admissibleScales = Real.sqrt 6 / (1 + Real.sqrt 2)\n",
+    "state": "preparing",
+    "target_digest": "465c7511b674a451b409029d502cc55f70eddb03005b129efcfdcc0ccca81cd8"
+  },
+  "target_id": "proposition"
+}
