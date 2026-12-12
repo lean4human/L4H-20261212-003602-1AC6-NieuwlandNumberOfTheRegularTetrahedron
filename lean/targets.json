@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-003602-1AC6-NieuwlandNumberOfTheRegularTetrahedron",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $P$ be a regular tetrahedron in $\\mathbb R^3$, and let $\\nu(P)$ be the supremum of all real scales $\\mu>0$ for which there are orthogonal projections $\\pi_1,\\pi_2\\colon\\mathbb R^3\\to\\mathbb R^2$ and a translation $\\tau\\colon\\mathbb R^2\\to\\mathbb R^2$ satisfying\n$$\n\\tau\\bigl(\\pi_1(\\mu P)\\bigr)\\subseteq\\operatorname{int}\\bigl(\\pi_2(P)\\bigr).\n$$\nIs $\\nu(P)$ equal to $\\dfrac{\\sqrt{6}}{1+\\sqrt{2}}$?",
+          "title": "The Nieuwland number of the regular tetrahedron",
+          "value": "Determines the optimal factor for a homothetic regular tetrahedron to pass through another regular tetrahedron via a straight passage."
+        },
+        "zh": {
+          "statement": "设 $P$ 是 $\\mathbb R^3$ 中的正四面体。对所有满足下述条件的正实数缩放因子 $\\mu$ 取上确界，所得数记为 $\\nu(P)$。条件是存在正交投影 $\\pi_1,\\pi_2\\colon\\mathbb R^3\\to\\mathbb R^2$ 和平面平移 $\\tau\\colon\\mathbb R^2\\to\\mathbb R^2$，使得\n$$\n\\tau\\bigl(\\pi_1(\\mu P)\\bigr)\\subseteq\\operatorname{int}\\bigl(\\pi_2(P)\\bigr).\n$$\n$\\nu(P)$ 是否等于 $\\dfrac{\\sqrt{6}}{1+\\sqrt{2}}$？",
+          "title": "正四面体的 Nieuwland 数",
+          "value": "确定一个正四面体沿直线穿过另一个正四面体时所容许的缩放因子的上确界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Raj Gosain",
+          "Benjamin Grimmer"
+        ],
+        "locator": "Gosain and Grimmer, first arXiv version, Section Three, subsection One, the paragraph immediately after the proof of Theorem Three dot One and the ensuing Conjecture Three dot One.",
+        "path": "README.md",
+        "prior_credit": "Raj Gosain and Benjamin Grimmer proved the lower bound in Theorem Three dot One and conjectured the exact value in the same subsection. Jakob Steininger and Sergey Yurkevich attribute Equation Two to them on page one of their first arXiv version and report ongoing work on the conjecture on page seven.",
+        "revision": "714cbb7fc5e140b04b5e7e04f55d5605301a150b",
+        "sha256": "a401ee9e523eb6fbf83c2f39f6c88f983b3259d00ff5a143ab0841b8eed3761f"
+      },
+      "state": "preparing",
+      "target_digest": "465c7511b674a451b409029d502cc55f70eddb03005b129efcfdcc0ccca81cd8"
+    }
+  }
 }
